@@ -90,6 +90,9 @@
             android:name=".Home.TesKesehatan.TesPerkenalanActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Home.MoodTracker.MoodTrackerActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

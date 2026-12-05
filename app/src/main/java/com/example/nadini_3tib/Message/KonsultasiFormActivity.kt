@@ -14,7 +14,7 @@ class KonsultasiFormActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityKonsultasiFormBinding
 
-    private var idKonsultasi = -1
+    private var idKonsultasi:Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

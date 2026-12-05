@@ -11,6 +11,10 @@ import com.example.nadini_3tib.data.database.KonsultasiDatabase
 import com.example.nadini_3tib.data.repository.KonsultasiRepository
 import com.example.nadini_3tib.databinding.FragmentMessageBinding
 import kotlinx.coroutines.launch
+import com.example.nadini_3tib.data.remote.SupabaseClient
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import android.widget.Toast
 
 class MessageFragment : Fragment() {
 
@@ -101,7 +105,22 @@ class MessageFragment : Fragment() {
 
     private suspend fun tampilkanData(kategori: String) {
 
-        val dataDatabase = repository.getKonsultasiByKategori(kategori)
+        val response = withContext(Dispatchers.IO) {
+            SupabaseClient.api.getTenagaProfesional(
+                kategori = "eq.$kategori"
+            )
+        }
+
+        if (!response.isSuccessful) {
+            Toast.makeText(
+                requireContext(),
+                "Gagal mengambil data dari Supabase",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        val dataDatabase = response.body().orEmpty()
 
         val daftarModel = dataDatabase.map { data ->
             MessageModel(

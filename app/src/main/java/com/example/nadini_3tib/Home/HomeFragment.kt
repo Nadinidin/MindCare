@@ -16,6 +16,7 @@ import com.example.nadini_3tib.Home.TesKesehatan.TesPerawatanActivity
 import com.example.nadini_3tib.databinding.FragmentHomeBinding
 import com.google.android.material.snackbar.Snackbar
 import kotlin.jvm.java
+import com.example.nadini_3tib.Home.MoodTracker.MoodTrackerActivity
 
 class HomeFragment : Fragment() {
 
@@ -108,6 +109,12 @@ class HomeFragment : Fragment() {
 // Tes Remaja
         binding.btnTesRemaja.setOnClickListener {
             bukaHalamanPengenalan("remaja")
+        }
+        // Membuka halaman Mood Tracker
+        binding.btnMoodTracker.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), MoodTrackerActivity::class.java)
+            )
         }
     }
     private fun bukaHalamanPengenalan(jenis: String) {

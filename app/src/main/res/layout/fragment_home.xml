@@ -777,6 +777,48 @@
                 app:strokeColor="#E6FFFFFF"
                 app:strokeWidth="1dp"/>
 
+
+            <!-- MOOD TRACKER -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="#BFFFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:strokeColor="#E6FFFFFF"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:gravity="center"
+                        android:text="🌿"
+                        android:textSize="28sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMoodTracker"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="Mood Tracker"
+                        android:textAllCaps="false"
+                        android:textColor="#4F6046"
+                        app:backgroundTint="#DDF8F6E1"
+                        app:cornerRadius="14dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
